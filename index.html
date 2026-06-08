@@ -25,9 +25,7 @@
     --renfo-bg: rgba(255,152,0,0.12);
     --accent: #2196F3;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
   body {
     background: var(--bg);
     color: var(--text);
@@ -36,8 +34,6 @@
     min-height: 100vh;
     overflow-x: hidden;
   }
-
-  /* Background pattern */
   body::before {
     content: '';
     position: fixed;
@@ -48,7 +44,6 @@
     pointer-events: none;
     z-index: 0;
   }
-
   .container {
     max-width: 1100px;
     margin: 0 auto;
@@ -56,458 +51,173 @@
     position: relative;
     z-index: 1;
   }
+  /* Sync status */
+  .sync-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    height: 24px;
+  }
+  .sync-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--muted);
+    flex-shrink: 0;
+    transition: background 0.3s;
+  }
+  .sync-dot.ok { background: #4CAF50; }
+  .sync-dot.loading { background: #FF9800; animation: pulse 1s infinite; }
+  .sync-dot.error { background: #F44336; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
 
-  /* Header */
   header {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    margin-bottom: 2.5rem;
+    margin-bottom: 2rem;
     padding-bottom: 1.5rem;
     border-bottom: 1px solid var(--border);
     animation: fadeDown 0.5s ease both;
   }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-
+  .brand { display: flex; align-items: center; gap: 14px; }
   .brand-icon {
-    width: 52px;
-    height: 52px;
+    width: 52px; height: 52px;
     border-radius: 14px;
     background: linear-gradient(135deg, var(--swim) 0%, #1565C0 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex; align-items: center; justify-content: center;
     font-size: 26px;
   }
-
   .brand h1 {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 32px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    line-height: 1;
-    color: #fff;
+    font-size: 32px; font-weight: 800; letter-spacing: 0.5px; line-height: 1; color: #fff;
   }
-
-  .brand p {
-    font-size: 13px;
-    color: var(--muted);
-    margin-top: 3px;
-  }
-
-  .header-stats {
-    display: flex;
-    gap: 1.5rem;
-    text-align: right;
-  }
-
+  .brand p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .header-stats { display: flex; gap: 1.5rem; }
   .hstat { text-align: center; }
   .hstat-num {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--accent);
-    line-height: 1;
+    font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1;
   }
   .hstat-label { font-size: 11px; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
 
-  /* Legend */
-  .legend {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 1.5rem;
-    animation: fadeDown 0.5s 0.1s ease both;
-  }
-
+  .legend { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 1.5rem; animation: fadeDown 0.5s 0.1s ease both; }
   .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 6px 12px;
-    font-size: 13px;
-    color: var(--text);
+    display: flex; align-items: center; gap: 7px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 12px; font-size: 13px; color: var(--text);
   }
+  .legend-dot { width: 8px; height: 8px; border-radius: 3px; flex-shrink: 0; }
 
-  .legend-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 3px;
-    flex-shrink: 0;
-  }
-
-  /* Week nav */
   .week-nav {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 1.5rem;
-    animation: fadeDown 0.5s 0.15s ease both;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 1.5rem; animation: fadeDown 0.5s 0.15s ease both;
   }
-
   .week-nav button {
-    width: 38px;
-    height: 38px;
-    border: 1px solid var(--border2);
-    background: var(--surface);
-    border-radius: 10px;
-    cursor: pointer;
-    color: var(--text);
-    font-size: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.15s;
+    width: 38px; height: 38px;
+    border: 1px solid var(--border2); background: var(--surface);
+    border-radius: 10px; cursor: pointer; color: var(--text);
+    font-size: 18px; display: flex; align-items: center; justify-content: center; transition: all 0.15s;
   }
-
   .week-nav button:hover { background: var(--surface2); border-color: rgba(255,255,255,0.2); }
-
   .week-info { flex: 1; }
-  .week-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-    color: #fff;
-  }
+  .week-title { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; color: #fff; }
   .week-dates { font-size: 12px; color: var(--muted); margin-top: 1px; }
-
   .week-reset {
-    border: 1px solid var(--border2);
-    background: transparent;
-    border-radius: 8px;
-    padding: 7px 14px;
-    color: var(--muted);
-    font-size: 12px;
-    cursor: pointer;
-    transition: all 0.15s;
-    font-family: 'DM Sans', sans-serif;
+    border: 1px solid var(--border2); background: transparent;
+    border-radius: 8px; padding: 7px 14px; color: var(--muted);
+    font-size: 12px; cursor: pointer; transition: all 0.15s; font-family: 'DM Sans', sans-serif;
   }
   .week-reset:hover { background: var(--surface2); color: var(--text); }
 
-  /* Grid */
   .planner-grid {
     display: grid;
     grid-template-columns: 110px repeat(7, 1fr);
-    gap: 5px;
-    margin-bottom: 2rem;
+    gap: 5px; margin-bottom: 2rem;
     animation: fadeDown 0.5s 0.2s ease both;
   }
-
-  .grid-corner { /* empty top-left cell */ }
-
   .day-header {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 8px 4px;
-    text-align: center;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 4px; text-align: center;
   }
-
-  .day-header.today {
-    border-color: var(--accent);
-    background: rgba(33,150,243,0.08);
-  }
-
-  .day-name {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: #fff;
-  }
-
-  .day-date {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-
+  .day-header.today { border-color: var(--accent); background: rgba(33,150,243,0.08); }
+  .day-name { font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #fff; }
+  .day-date { font-size: 11px; color: var(--muted); margin-top: 2px; }
   .day-header.today .day-name { color: var(--accent); }
-
   .moment-label {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 6px 8px;
-    gap: 3px;
+    display: flex; flex-direction: column; align-items: flex-start;
+    justify-content: center; padding: 6px 8px; gap: 3px;
   }
-
   .moment-icon { font-size: 18px; }
   .moment-name { font-size: 11px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.4px; }
-
   .slot {
-    min-height: 68px;
-    background: var(--surface);
-    border: 1px dashed var(--border2);
-    border-radius: 10px;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    padding: 6px 4px;
-    transition: all 0.15s;
-    position: relative;
-    overflow: hidden;
+    min-height: 68px; background: var(--surface); border: 1px dashed var(--border2);
+    border-radius: 10px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3px; padding: 6px 4px; transition: all 0.15s; overflow: hidden;
   }
-
-  .slot:hover {
-    border-color: rgba(255,255,255,0.25);
-    background: var(--surface2);
-    transform: translateY(-1px);
-  }
-
-  .slot.filled {
-    border-style: solid;
-    border-width: 1px;
-  }
-
-  .slot .plus-icon {
-    font-size: 18px;
-    color: rgba(255,255,255,0.15);
-    transition: color 0.15s;
-  }
-
+  .slot:hover { border-color: rgba(255,255,255,0.25); background: var(--surface2); transform: translateY(-1px); }
+  .slot.filled { border-style: solid; border-width: 1px; }
+  .slot .plus-icon { font-size: 18px; color: rgba(255,255,255,0.15); transition: color 0.15s; }
   .slot:hover .plus-icon { color: rgba(255,255,255,0.4); }
-
   .slot-sport-icon { font-size: 18px; }
-  .slot-sport-name {
-    font-size: 10px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-    text-align: center;
-    line-height: 1.2;
-  }
-  .slot-duration {
-    font-size: 10px;
-    opacity: 0.7;
-  }
-  .slot-note {
-    font-size: 9px;
-    opacity: 0.6;
-    max-width: 90%;
-    text-align: center;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  .slot-sport-name { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; text-align: center; line-height: 1.2; }
+  .slot-duration { font-size: 10px; opacity: 0.7; }
+  .slot-note { font-size: 9px; opacity: 0.6; max-width: 90%; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  /* Stats bar */
-  .stats-bar {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-bottom: 2rem;
-    animation: fadeDown 0.5s 0.25s ease both;
-  }
-
-  .stat-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 16px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .stat-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    flex-shrink: 0;
-  }
-
-  .stat-body {}
-  .stat-num {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 1;
-    color: #fff;
-  }
+  .stats-bar { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 2rem; animation: fadeDown 0.5s 0.25s ease both; }
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
+  .stat-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .stat-num { font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 700; line-height: 1; color: #fff; }
   .stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-  /* Modal */
   .modal-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.7);
-    backdrop-filter: blur(4px);
-    z-index: 1000;
-    align-items: center;
-    justify-content: center;
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
+    z-index: 1000; align-items: center; justify-content: center;
   }
   .modal-overlay.open { display: flex; }
-
   .modal {
-    background: var(--surface);
-    border: 1px solid var(--border2);
-    border-radius: 18px;
-    padding: 1.5rem;
-    width: 320px;
-    max-width: 90vw;
+    background: var(--surface); border: 1px solid var(--border2);
+    border-radius: 18px; padding: 1.5rem; width: 320px; max-width: 90vw;
     animation: popIn 0.2s ease both;
   }
-
-  .modal-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 1rem;
-  }
-
-  .modal-header h3 {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 20px;
-    font-weight: 700;
-    color: #fff;
-  }
-
+  .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+  .modal-header h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; color: #fff; }
   .modal-close {
-    width: 30px;
-    height: 30px;
-    border: 1px solid var(--border2);
-    background: transparent;
-    border-radius: 8px;
-    cursor: pointer;
-    color: var(--muted);
-    font-size: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.15s;
+    width: 30px; height: 30px; border: 1px solid var(--border2); background: transparent;
+    border-radius: 8px; cursor: pointer; color: var(--muted); font-size: 16px;
+    display: flex; align-items: center; justify-content: center; transition: all 0.15s;
   }
   .modal-close:hover { background: var(--surface2); color: var(--text); }
-
-  .modal-sub {
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 1.25rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .modal-section-label {
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--muted);
-    margin-bottom: 8px;
-  }
-
-  .sport-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    margin-bottom: 1.25rem;
-  }
-
+  .modal-sub { font-size: 12px; color: var(--muted); margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+  .modal-section-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 8px; }
+  .sport-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 1.25rem; }
   .sport-btn {
-    border: 1px solid var(--border2);
-    background: var(--surface2);
-    border-radius: 10px;
-    padding: 10px 8px;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    transition: all 0.15s;
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 12px;
-    font-weight: 500;
+    border: 1px solid var(--border2); background: var(--surface2); border-radius: 10px;
+    padding: 10px 8px; cursor: pointer; display: flex; flex-direction: column;
+    align-items: center; gap: 5px; transition: all 0.15s;
+    color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
   }
   .sport-btn:hover { background: rgba(255,255,255,0.06); }
   .sport-btn .sb-icon { font-size: 22px; }
-
   .duration-section { margin-bottom: 1.25rem; }
-  .duration-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  input[type=range] {
-    flex: 1;
-    -webkit-appearance: none;
-    height: 4px;
-    border-radius: 2px;
-    background: var(--border2);
-    outline: none;
-  }
-  input[type=range]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: var(--accent);
-    cursor: pointer;
-  }
-
-  .duration-val {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--accent);
-    min-width: 56px;
-    text-align: right;
-  }
-
+  .duration-row { display: flex; align-items: center; gap: 10px; }
+  input[type=range] { flex: 1; -webkit-appearance: none; height: 4px; border-radius: 2px; background: var(--border2); outline: none; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); cursor: pointer; }
+  .duration-val { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; color: var(--accent); min-width: 56px; text-align: right; }
   .note-section { margin-bottom: 1.25rem; }
   .note-input {
-    width: 100%;
-    background: var(--surface2);
-    border: 1px solid var(--border2);
-    border-radius: 8px;
-    padding: 9px 12px;
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    outline: none;
-    transition: border-color 0.15s;
+    width: 100%; background: var(--surface2); border: 1px solid var(--border2);
+    border-radius: 8px; padding: 9px 12px; color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-size: 13px; outline: none; transition: border-color 0.15s;
   }
   .note-input:focus { border-color: rgba(33,150,243,0.5); }
   .note-input::placeholder { color: var(--muted); }
-
-  .modal-actions {
-    display: flex;
-    gap: 6px;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
-  }
-
-  .btn {
-    flex: 1;
-    padding: 9px 12px;
-    border-radius: 9px;
-    border: 1px solid var(--border2);
-    cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    transition: all 0.15s;
-  }
+  .modal-actions { display: flex; gap: 6px; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .btn { flex: 1; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--border2); cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; transition: all 0.15s; }
   .btn-cancel { background: transparent; color: var(--muted); }
   .btn-cancel:hover { background: var(--surface2); color: var(--text); }
   .btn-delete { background: rgba(244,67,54,0.1); color: #F44336; border-color: rgba(244,67,54,0.3); display: none; }
@@ -515,41 +225,27 @@
   .btn-save { background: var(--accent); color: #fff; border-color: var(--accent); }
   .btn-save:hover { background: #1976D2; }
 
-  /* Animations */
-  @keyframes fadeDown {
-    from { opacity: 0; transform: translateY(-12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes popIn {
-    from { opacity: 0; transform: scale(0.93); }
-    to { opacity: 1; transform: scale(1); }
-  }
-
-  /* Scrollbar */
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-12px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes popIn { from{opacity:0;transform:scale(0.93)} to{opacity:1;transform:scale(1)} }
   ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
 
-  /* Responsive */
   @media (max-width: 800px) {
-    .planner-grid { grid-template-columns: 70px repeat(7, 1fr); gap: 3px; }
+    .planner-grid { grid-template-columns: 70px repeat(7,1fr); gap: 3px; }
     .day-name { font-size: 12px; }
     .slot { min-height: 56px; }
-    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .stats-bar { grid-template-columns: repeat(2,1fr); }
     header { flex-direction: column; align-items: flex-start; gap: 1rem; }
-    .header-stats { justify-content: flex-start; }
   }
   @media (max-width: 560px) {
-    .planner-grid { grid-template-columns: 50px repeat(7, 1fr); gap: 2px; }
+    .planner-grid { grid-template-columns: 50px repeat(7,1fr); gap: 2px; }
     .moment-name { display: none; }
-    .legend-item span { display: none; }
     .stats-bar { grid-template-columns: 1fr 1fr; }
     .container { padding: 1rem 0.75rem 3rem; }
   }
 </style>
 </head>
 <body>
-
 <div class="container">
 
   <header>
@@ -561,33 +257,36 @@
       </div>
     </div>
     <div class="header-stats">
-      <div class="hstat"><div class="hstat-num" id="hs-sessions">0</div><div class="hstat-label">Séances</div></div>
-      <div class="hstat"><div class="hstat-num" id="hs-volume">0</div><div class="hstat-label">Minutes</div></div>
-      <div class="hstat"><div class="hstat-num" id="hs-weeks">0</div><div class="hstat-label">Semaines</div></div>
+      <div class="hstat"><div class="hstat-num" id="hs-sessions">—</div><div class="hstat-label">Séances</div></div>
+      <div class="hstat"><div class="hstat-num" id="hs-volume">—</div><div class="hstat-label">Minutes</div></div>
+      <div class="hstat"><div class="hstat-num" id="hs-weeks">—</div><div class="hstat-label">Semaines</div></div>
     </div>
   </header>
 
+  <div class="sync-bar">
+    <div class="sync-dot loading" id="syncDot"></div>
+    <span id="syncLabel">Connexion à Firebase…</span>
+  </div>
+
   <div class="legend">
-    <div class="legend-item"><div class="legend-dot" style="background:var(--swim)"></div><span>🏊 Natation</span></div>
-    <div class="legend-item"><div class="legend-dot" style="background:var(--run)"></div><span>🏃 Course à pied</span></div>
-    <div class="legend-item"><div class="legend-dot" style="background:var(--bike)"></div><span>🚴 Vélo</span></div>
-    <div class="legend-item"><div class="legend-dot" style="background:var(--renfo)"></div><span>💪 Renforcement</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:#2196F3"></div><span>🏊 Natation</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:#4CAF50"></div><span>🏃 Course à pied</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:#F44336"></div><span>🚴 Vélo</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:#FF9800"></div><span>💪 Renforcement</span></div>
   </div>
 
   <div class="week-nav">
-    <button onclick="changeWeek(-1)" title="Semaine précédente">&#8592;</button>
+    <button onclick="changeWeek(-1)">&#8592;</button>
     <div class="week-info">
       <div class="week-title" id="wTitle"></div>
       <div class="week-dates" id="wDates"></div>
     </div>
     <button class="week-reset" onclick="goToToday()">Aujourd'hui</button>
-    <button onclick="changeWeek(1)" title="Semaine suivante">&#8594;</button>
+    <button onclick="changeWeek(1)">&#8594;</button>
   </div>
 
   <div class="planner-grid" id="plannerGrid"></div>
-
   <div class="stats-bar" id="statsBar"></div>
-
 </div>
 
 <!-- Modal -->
@@ -598,23 +297,13 @@
       <button class="modal-close" onclick="closeModal()">✕</button>
     </div>
     <div class="modal-sub" id="modalSub"></div>
-
     <div class="modal-section-label">Sport</div>
     <div class="sport-grid">
-      <button class="sport-btn" onclick="selectSport('natation')" id="sbtn-natation">
-        <span class="sb-icon">🏊</span>Natation
-      </button>
-      <button class="sport-btn" onclick="selectSport('course')" id="sbtn-course">
-        <span class="sb-icon">🏃</span>Course à pied
-      </button>
-      <button class="sport-btn" onclick="selectSport('velo')" id="sbtn-velo">
-        <span class="sb-icon">🚴</span>Vélo
-      </button>
-      <button class="sport-btn" onclick="selectSport('renfo')" id="sbtn-renfo">
-        <span class="sb-icon">💪</span>Renforcement
-      </button>
+      <button class="sport-btn" onclick="selectSport('natation')" id="sbtn-natation"><span class="sb-icon">🏊</span>Natation</button>
+      <button class="sport-btn" onclick="selectSport('course')"   id="sbtn-course">  <span class="sb-icon">🏃</span>Course à pied</button>
+      <button class="sport-btn" onclick="selectSport('velo')"     id="sbtn-velo">    <span class="sb-icon">🚴</span>Vélo</button>
+      <button class="sport-btn" onclick="selectSport('renfo')"    id="sbtn-renfo">   <span class="sb-icon">💪</span>Renforcement</button>
     </div>
-
     <div class="duration-section">
       <div class="modal-section-label">Durée</div>
       <div class="duration-row">
@@ -622,12 +311,10 @@
         <span class="duration-val" id="durVal">60 min</span>
       </div>
     </div>
-
     <div class="note-section">
       <div class="modal-section-label">Note (optionnel)</div>
-      <input type="text" class="note-input" id="noteInput" placeholder="ex: 1500m, zone 2, tempo...">
+      <input type="text" class="note-input" id="noteInput" placeholder="ex: 1500m, zone 2, tempo…">
     </div>
-
     <div class="modal-actions">
       <button class="btn btn-delete" id="btnDelete" onclick="deleteSlot()">🗑 Supprimer</button>
       <button class="btn btn-cancel" onclick="closeModal()">Annuler</button>
@@ -636,234 +323,236 @@
   </div>
 </div>
 
-<script>
-const SPORTS = {
-  natation: { label:'Natation', icon:'🏊', color:'var(--swim)', bg:'var(--swim-bg)', hex:'#2196F3' },
-  course:   { label:'Course',   icon:'🏃', color:'var(--run)',  bg:'var(--run-bg)',  hex:'#4CAF50' },
-  velo:     { label:'Vélo',     icon:'🚴', color:'var(--bike)', bg:'var(--bike-bg)', hex:'#F44336' },
-  renfo:    { label:'Renfo',    icon:'💪', color:'var(--renfo)',bg:'var(--renfo-bg)',hex:'#FF9800' }
-};
+<!-- Firebase v9 compat (CDN) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 
+<script>
+// ── Firebase config ──────────────────────────────────────────────
+const firebaseConfig = {
+  apiKey: "AIzaSyAnd0mYKlps8QLgCF8PvmCDCxu9WZnKkuA",
+  authDomain: "planning-tri-87f1a.firebaseapp.com",
+  projectId: "planning-tri-87f1a",
+  storageBucket: "planning-tri-87f1a.firebasestorage.app",
+  messagingSenderId: "275413509808",
+  appId: "1:275413509808:web:d66ecda34ae1801c15bd75"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+const COLLECTION = "planning";
+
+// ── État local (cache) ────────────────────────────────────────────
+let data = {};           // { "w0": { "0-0": {sport,duration,note}, … }, … }
+let currentOffset = 0;
+let activeSlot = null;
+let selectedSport = null;
+let unsubscribe = null;  // listener Firestore en temps réel
+
+// ── Sync UI ───────────────────────────────────────────────────────
+function setSyncStatus(state, msg) {
+  const dot = document.getElementById('syncDot');
+  const lbl = document.getElementById('syncLabel');
+  dot.className = 'sync-dot ' + state;
+  lbl.textContent = msg;
+}
+
+// ── Firestore : écoute en temps réel ─────────────────────────────
+function startRealtime() {
+  if (unsubscribe) unsubscribe();
+  unsubscribe = db.collection(COLLECTION).onSnapshot(snapshot => {
+    data = {};
+    snapshot.forEach(doc => { data[doc.id] = doc.data(); });
+    setSyncStatus('ok', 'Synchronisé ✓');
+    render();
+  }, err => {
+    setSyncStatus('error', 'Erreur de connexion');
+    console.error(err);
+  });
+}
+
+// ── Firestore : écriture d'une semaine ───────────────────────────
+async function saveWeek(weekKey, weekData) {
+  setSyncStatus('loading', 'Sauvegarde…');
+  try {
+    await db.collection(COLLECTION).doc(weekKey).set(weekData);
+    setSyncStatus('ok', 'Synchronisé ✓');
+  } catch(e) {
+    setSyncStatus('error', 'Erreur de sauvegarde');
+    console.error(e);
+  }
+}
+
+async function deleteFromWeek(weekKey, slotKey) {
+  setSyncStatus('loading', 'Suppression…');
+  try {
+    const update = {};
+    update[slotKey] = firebase.firestore.FieldValue.delete();
+    await db.collection(COLLECTION).doc(weekKey).update(update);
+    setSyncStatus('ok', 'Synchronisé ✓');
+  } catch(e) {
+    setSyncStatus('error', 'Erreur');
+    console.error(e);
+  }
+}
+
+// ── Données ───────────────────────────────────────────────────────
+const SPORTS = {
+  natation: { label:'Natation', icon:'🏊', hex:'#2196F3' },
+  course:   { label:'Course',   icon:'🏃', hex:'#4CAF50' },
+  velo:     { label:'Vélo',     icon:'🚴', hex:'#F44336' },
+  renfo:    { label:'Renfo',    icon:'💪', hex:'#FF9800' }
+};
 const MOMENTS = [
   { id:'matin',  label:'Matin',      icon:'🌅' },
   { id:'apmidi', label:'Après-midi', icon:'☀️' },
   { id:'soir',   label:'Soir',       icon:'🌙' }
 ];
-
 const DAYS_SHORT = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
 const DAYS_FULL  = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
 
-let currentOffset = 0;
-let data = JSON.parse(localStorage.getItem('triathlonData') || '{}');
-let activeSlot = null;
-let selectedSport = null;
-
-function save() { localStorage.setItem('triathlonData', JSON.stringify(data)); }
-
-function weekKey(offset) { return 'w' + offset; }
-function slotKey(d, m) { return d + '-' + m; }
+function weekKey(offset)  { return 'w' + offset; }
+function slotKey(d, m)    { return d + '-' + m; }
 
 function getWeekDates(offset) {
   const now = new Date();
-  const dow = now.getDay();
   const monday = new Date(now);
   monday.setHours(0,0,0,0);
-  monday.setDate(now.getDate() - ((dow + 6) % 7) + offset * 7);
-  return Array.from({length:7}, (_, i) => {
-    const d = new Date(monday);
-    d.setDate(monday.getDate() + i);
-    return d;
-  });
+  monday.setDate(now.getDate() - ((now.getDay()+6)%7) + offset*7);
+  return Array.from({length:7}, (_,i) => { const d=new Date(monday); d.setDate(monday.getDate()+i); return d; });
 }
-
 function isToday(date) {
-  const now = new Date();
-  return date.getDate()===now.getDate() && date.getMonth()===now.getMonth() && date.getFullYear()===now.getFullYear();
+  const n = new Date();
+  return date.getDate()===n.getDate() && date.getMonth()===n.getMonth() && date.getFullYear()===n.getFullYear();
 }
-
 function fmt(d) { return d.getDate()+'/'+(d.getMonth()+1); }
+function goToToday()       { currentOffset=0; render(); }
+function changeWeek(dir)   { currentOffset+=dir; render(); }
+function getEntry(d,m)     { const wk=weekKey(currentOffset); return (data[wk]&&data[wk][slotKey(d,m)])||null; }
 
-function goToToday() { currentOffset = 0; render(); }
-function changeWeek(dir) { currentOffset += dir; render(); }
-
-function getEntry(d, m) {
-  const wk = weekKey(currentOffset);
-  return (data[wk] && data[wk][slotKey(d, m)]) || null;
-}
-
-function openModal(d, m) {
-  activeSlot = { d, m };
-  selectedSport = null;
-  const entry = getEntry(d, m);
-  const dayName = DAYS_FULL[d];
-  const momName = MOMENTS[m].label;
-  document.getElementById('modalTitle').textContent = entry ? 'Modifier l\'entraînement' : 'Ajouter un entraînement';
-  document.getElementById('modalSub').textContent = MOMENTS[m].icon + '  ' + dayName + ' — ' + momName;
-  document.getElementById('noteInput').value = entry && entry.note ? entry.note : '';
-  const dur = entry && entry.duration ? entry.duration : 60;
+// ── Modal ─────────────────────────────────────────────────────────
+function openModal(d,m) {
+  activeSlot={d,m}; selectedSport=null;
+  const entry=getEntry(d,m);
+  document.getElementById('modalTitle').textContent = entry ? "Modifier l'entraînement" : "Ajouter un entraînement";
+  document.getElementById('modalSub').textContent   = MOMENTS[m].icon+'  '+DAYS_FULL[d]+' — '+MOMENTS[m].label;
+  document.getElementById('noteInput').value        = entry&&entry.note ? entry.note : '';
+  const dur = entry&&entry.duration ? entry.duration : 60;
   document.getElementById('durSlider').value = dur;
-  document.getElementById('durVal').textContent = dur + ' min';
+  document.getElementById('durVal').textContent = dur+' min';
   document.getElementById('btnDelete').style.display = entry ? 'block' : 'none';
-  // Reset sport buttons
   Object.keys(SPORTS).forEach(s => {
-    const btn = document.getElementById('sbtn-' + s);
-    btn.style.borderColor = '';
-    btn.style.background = '';
-    btn.style.color = '';
+    const b=document.getElementById('sbtn-'+s);
+    b.style.borderColor=b.style.background=b.style.color='';
   });
-  if (entry && entry.sport) selectSport(entry.sport);
+  if (entry&&entry.sport) selectSport(entry.sport);
   document.getElementById('modalOverlay').classList.add('open');
 }
-
 function selectSport(s) {
-  selectedSport = s;
+  selectedSport=s;
   Object.keys(SPORTS).forEach(k => {
-    const btn = document.getElementById('sbtn-' + k);
-    if (k === s) {
-      btn.style.borderColor = SPORTS[s].hex;
-      btn.style.background = SPORTS[s].hex + '22';
-      btn.style.color = SPORTS[s].hex;
-    } else {
-      btn.style.borderColor = '';
-      btn.style.background = '';
-      btn.style.color = '';
-    }
+    const b=document.getElementById('sbtn-'+k);
+    if (k===s) { b.style.borderColor=SPORTS[s].hex; b.style.background=SPORTS[s].hex+'22'; b.style.color=SPORTS[s].hex; }
+    else        { b.style.borderColor=b.style.background=b.style.color=''; }
   });
 }
+function updateDur() { document.getElementById('durVal').textContent=document.getElementById('durSlider').value+' min'; }
 
-function updateDur() {
-  const v = document.getElementById('durSlider').value;
-  document.getElementById('durVal').textContent = v + ' min';
-}
-
-function saveSlot() {
-  if (!selectedSport) {
-    document.querySelector('.sport-grid').style.outline = '1px solid rgba(244,67,54,0.5)';
-    setTimeout(() => document.querySelector('.sport-grid').style.outline = '', 1000);
-    return;
-  }
-  const wk = weekKey(currentOffset);
-  if (!data[wk]) data[wk] = {};
-  data[wk][slotKey(activeSlot.d, activeSlot.m)] = {
-    sport: selectedSport,
-    duration: parseInt(document.getElementById('durSlider').value),
-    note: document.getElementById('noteInput').value.trim()
-  };
-  save();
+async function saveSlot() {
+  if (!selectedSport) return;
+  const wk  = weekKey(currentOffset);
+  const sk  = slotKey(activeSlot.d, activeSlot.m);
+  if (!data[wk]) data[wk]={};
+  data[wk][sk] = { sport:selectedSport, duration:parseInt(document.getElementById('durSlider').value), note:document.getElementById('noteInput').value.trim() };
   closeModal();
   render();
+  await saveWeek(wk, data[wk]);
 }
 
-function deleteSlot() {
-  const wk = weekKey(currentOffset);
-  if (data[wk]) delete data[wk][slotKey(activeSlot.d, activeSlot.m)];
-  save();
+async function deleteSlot() {
+  const wk=weekKey(currentOffset);
+  const sk=slotKey(activeSlot.d, activeSlot.m);
+  if (data[wk]) delete data[wk][sk];
   closeModal();
   render();
+  await deleteFromWeek(wk, sk);
 }
 
-function closeModal() {
-  document.getElementById('modalOverlay').classList.remove('open');
-}
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+document.getElementById('modalOverlay').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
 
-document.getElementById('modalOverlay').addEventListener('click', function(e) {
-  if (e.target === this) closeModal();
-});
-
+// ── Rendu ─────────────────────────────────────────────────────────
 function render() {
   const dates = getWeekDates(currentOffset);
-  const labels = ['Cette semaine', 'Semaine prochaine', 'Semaine passée'];
-  let wLabel;
-  if (currentOffset === 0) wLabel = 'Cette semaine';
-  else if (currentOffset === 1) wLabel = 'Semaine prochaine';
-  else if (currentOffset === -1) wLabel = 'Semaine passée';
-  else wLabel = 'Semaine ' + (currentOffset > 0 ? '+' : '') + currentOffset;
+  let wLabel = currentOffset===0 ? 'Cette semaine' : currentOffset===1 ? 'Semaine prochaine' : currentOffset===-1 ? 'Semaine passée' : 'Semaine '+(currentOffset>0?'+':'')+currentOffset;
   document.getElementById('wTitle').textContent = wLabel;
-  document.getElementById('wDates').textContent = fmt(dates[0]) + ' → ' + fmt(dates[6]) + ' ' + dates[0].getFullYear();
+  document.getElementById('wDates').textContent = fmt(dates[0])+' → '+fmt(dates[6])+' '+dates[0].getFullYear();
 
   const grid = document.getElementById('plannerGrid');
   grid.innerHTML = '';
+  grid.appendChild(document.createElement('div')); // corner
 
-  // Corner
-  grid.appendChild(document.createElement('div'));
-
-  // Day headers
-  dates.forEach((date, i) => {
-    const el = document.createElement('div');
-    el.className = 'day-header' + (isToday(date) ? ' today' : '');
-    el.innerHTML = '<div class="day-name">' + DAYS_SHORT[i] + '</div><div class="day-date">' + fmt(date) + '</div>';
+  dates.forEach((date,i) => {
+    const el=document.createElement('div');
+    el.className='day-header'+(isToday(date)?' today':'');
+    el.innerHTML='<div class="day-name">'+DAYS_SHORT[i]+'</div><div class="day-date">'+fmt(date)+'</div>';
     grid.appendChild(el);
   });
 
-  // Rows per moment
-  MOMENTS.forEach((mom, mi) => {
-    const lbl = document.createElement('div');
-    lbl.className = 'moment-label';
-    lbl.innerHTML = '<span class="moment-icon">' + mom.icon + '</span><span class="moment-name">' + mom.label + '</span>';
+  MOMENTS.forEach((mom,mi) => {
+    const lbl=document.createElement('div');
+    lbl.className='moment-label';
+    lbl.innerHTML='<span class="moment-icon">'+mom.icon+'</span><span class="moment-name">'+mom.label+'</span>';
     grid.appendChild(lbl);
-
-    for (let d = 0; d < 7; d++) {
-      const slot = document.createElement('div');
-      slot.className = 'slot';
-      const entry = getEntry(d, mi);
+    for(let d=0;d<7;d++) {
+      const slot=document.createElement('div');
+      slot.className='slot';
+      const entry=getEntry(d,mi);
       if (entry) {
-        const sp = SPORTS[entry.sport];
+        const sp=SPORTS[entry.sport];
         slot.classList.add('filled');
-        slot.style.borderColor = sp.hex;
-        slot.style.background = sp.hex + '18';
-        slot.innerHTML =
-          '<span class="slot-sport-icon">' + sp.icon + '</span>' +
-          '<span class="slot-sport-name" style="color:' + sp.hex + '">' + sp.label + '</span>' +
-          (entry.duration ? '<span class="slot-duration" style="color:' + sp.hex + '">' + entry.duration + ' min</span>' : '') +
-          (entry.note ? '<span class="slot-note">' + entry.note + '</span>' : '');
+        slot.style.borderColor=sp.hex;
+        slot.style.background=sp.hex+'18';
+        slot.innerHTML=
+          '<span class="slot-sport-icon">'+sp.icon+'</span>'+
+          '<span class="slot-sport-name" style="color:'+sp.hex+'">'+sp.label+'</span>'+
+          (entry.duration?'<span class="slot-duration" style="color:'+sp.hex+'">'+entry.duration+' min</span>':'')+
+          (entry.note?'<span class="slot-note">'+entry.note+'</span>':'');
       } else {
-        slot.innerHTML = '<span class="plus-icon">+</span>';
+        slot.innerHTML='<span class="plus-icon">+</span>';
       }
-      const dd = d, mm = mi;
-      slot.addEventListener('click', () => openModal(dd, mm));
+      const dd=d, mm=mi;
+      slot.addEventListener('click', ()=>openModal(dd,mm));
       grid.appendChild(slot);
     }
   });
 
-  // Stats for this week
-  const wk = weekKey(currentOffset);
-  const wdata = data[wk] || {};
-  const counts = { natation:0, course:0, velo:0, renfo:0 };
-  let totalMin = 0, totalSessions = 0;
-  Object.values(wdata).forEach(e => {
-    if (e && e.sport) { counts[e.sport]++; totalSessions++; totalMin += (e.duration||0); }
-  });
+  // Stats semaine courante
+  const wdata=data[weekKey(currentOffset)]||{};
+  const counts={natation:0,course:0,velo:0,renfo:0};
+  let totalMin=0, totalSessions=0;
+  Object.values(wdata).forEach(e=>{ if(e&&e.sport){counts[e.sport]++;totalSessions++;totalMin+=(e.duration||0);} });
+  document.getElementById('statsBar').innerHTML=[
+    {icon:'🏆',label:'Séances',         val:totalSessions,         color:'#2196F3',bg:'rgba(33,150,243,0.1)'},
+    {icon:'⏱️',label:'Volume total',    val:totalMin+' min',       color:'#9C27B0',bg:'rgba(156,39,176,0.1)'},
+    {icon:'🏊',label:'Natation',         val:counts.natation+' séance'+(counts.natation>1?'s':''), color:'#2196F3',bg:'rgba(33,150,243,0.1)'},
+    {icon:'🚴',label:'Vélo + Course',   val:counts.velo+counts.course, color:'#F44336',bg:'rgba(244,67,54,0.1)'}
+  ].map(s=>'<div class="stat-card"><div class="stat-icon" style="background:'+s.bg+'">'+s.icon+'</div><div class="stat-body"><div class="stat-num">'+s.val+'</div><div class="stat-label">'+s.label+'</div></div></div>').join('');
 
-  const statsEl = document.getElementById('statsBar');
-  statsEl.innerHTML = [
-    { icon:'🏆', label:'Séances', val: totalSessions, color:'#2196F3', bg:'rgba(33,150,243,0.1)' },
-    { icon:'⏱️', label:'Volume total', val: totalMin + ' min', color:'#9C27B0', bg:'rgba(156,39,176,0.1)' },
-    { icon:'🏊', label:'Natation', val: counts.natation + ' séance' + (counts.natation > 1 ? 's':''), color:'#2196F3', bg:'rgba(33,150,243,0.1)' },
-    { icon:'🚴', label:'Vélo + Course', val: counts.velo + counts.course, color:'#F44336', bg:'rgba(244,67,54,0.1)' }
-  ].map(s =>
-    '<div class="stat-card">' +
-    '<div class="stat-icon" style="background:' + s.bg + '">' + s.icon + '</div>' +
-    '<div class="stat-body">' +
-    '<div class="stat-num">' + s.val + '</div>' +
-    '<div class="stat-label">' + s.label + '</div>' +
-    '</div></div>'
-  ).join('');
-
-  // Global header stats
-  let allSessions = 0, allMin = 0, weeksUsed = new Set();
-  Object.entries(data).forEach(([wk, wdata]) => {
-    let hasAny = false;
-    Object.values(wdata).forEach(e => {
-      if (e && e.sport) { allSessions++; allMin += (e.duration||0); hasAny = true; }
-    });
-    if (hasAny) weeksUsed.add(wk);
+  // Stats globales
+  let allS=0,allM=0,weeks=new Set();
+  Object.entries(data).forEach(([wk,wd])=>{
+    let has=false;
+    Object.values(wd).forEach(e=>{if(e&&e.sport){allS++;allM+=(e.duration||0);has=true;}});
+    if(has) weeks.add(wk);
   });
-  document.getElementById('hs-sessions').textContent = allSessions;
-  document.getElementById('hs-volume').textContent = allMin;
-  document.getElementById('hs-weeks').textContent = weeksUsed.size;
+  document.getElementById('hs-sessions').textContent=allS;
+  document.getElementById('hs-volume').textContent=allM;
+  document.getElementById('hs-weeks').textContent=weeks.size;
 }
 
+// ── Démarrage ─────────────────────────────────────────────────────
 render();
+startRealtime();
 </script>
 </body>
 </html>
