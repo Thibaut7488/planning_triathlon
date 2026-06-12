@@ -23,10 +23,19 @@ body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(
 .page{display:none}.page.active{display:block}
 
 /* ── Top nav ── */
-.topnav{display:flex;align-items:center;gap:0;background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:4px;margin-bottom:1.5rem;width:fit-content}
+.topnav-container{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;}
+.topnav{display:flex;align-items:center;gap:0;background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:4px;width:fit-content}
 .tnav{padding:8px 20px;border-radius:9px;border:none;background:transparent;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;transition:all .15s;display:flex;align-items:center;gap:6px}
 .tnav.active{background:var(--accent);color:#fff}
 .tnav:hover:not(.active){background:var(--surface2);color:var(--text)}
+
+/* ── Auth Block ── */
+.auth-block{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:4px 12px;font-size:13px;min-height:41px}
+.btn-github{background:#24292e;color:#fff;border:1px solid rgba(255,255,255,0.1);padding:6px 12px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;transition:background .15s}
+.btn-github:hover{background:#2f363d}
+.btn-logout{background:transparent;color:var(--muted);border:1px solid var(--border2);padding:4px 10px;border-radius:6px;cursor:pointer;font-size:11px;transition:all .15s}
+.btn-logout:hover{background:rgba(244,67,54,0.1);color:#F44336;border-color:rgba(244,67,54,0.2)}
+.user-avatar{width:24px;height:24px;border-radius:50%;background:var(--surface2);border:1px solid var(--border2)}
 
 /* ── Header ── */
 header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);animation:fadeDown .5s ease both;flex-wrap:wrap;gap:1rem}
@@ -217,7 +226,7 @@ textarea.inp{resize:vertical;min-height:80px;line-height:1.5;font-size:12px}
 <header>
   <div class="brand">
     <div class="brand-icon">🏅</div>
-    <div><h1>TRIATHLON PLANNER</h1><p>Synchronisé sur tous tes appareils</p></div>
+    <div><h1>TRIATHLON PLANNER</h1><p id="appSubtitle">Chargement de l'application…</p></div>
   </div>
   <div class="header-stats">
     <div class="hstat"><div class="hstat-num" id="hs-sessions">—</div><div class="hstat-label">Séances</div></div>
@@ -228,16 +237,20 @@ textarea.inp{resize:vertical;min-height:80px;line-height:1.5;font-size:12px}
 
 <div class="sync-bar">
   <div class="sync-dot loading" id="syncDot"></div>
-  <span id="syncLabel">Connexion à Firebase…</span>
+  <span id="syncLabel">Initialisation…</span>
 </div>
 
-<!-- Top navigation -->
-<div class="topnav">
-  <button class="tnav active" onclick="showPage('planning')" id="pnav-planning">📅 Planning</button>
-  <button class="tnav" onclick="showPage('analytics')" id="pnav-analytics">📊 Analyses</button>
+<div class="topnav-container">
+  <div class="topnav">
+    <button class="tnav active" onclick="showPage('planning')" id="pnav-planning">📅 Planning</button>
+    <button class="tnav" onclick="showPage('analytics')" id="pnav-analytics">📊 Analyses</button>
+  </div>
+  
+  <div class="auth-block" id="authBlock">
+    <span>Vérification du compte…</span>
+  </div>
 </div>
 
-<!-- ══════════════ PAGE PLANNING ══════════════ -->
 <div class="page active" id="page-planning">
 
   <div class="view-toggle">
@@ -276,10 +289,7 @@ textarea.inp{resize:vertical;min-height:80px;line-height:1.5;font-size:12px}
   <div id="monthView" style="display:none"><div class="month-grid" id="monthGrid"></div></div>
   <div class="stats-bar" id="statsBar"></div>
 
-</div><!-- /page-planning -->
-
-<!-- ══════════════ PAGE ANALYTICS ══════════════ -->
-<div class="page" id="page-analytics">
+</div><div class="page" id="page-analytics">
 
   <div class="analytics-header">
     <h2>📊 Analyses & Statistiques</h2>
@@ -298,31 +308,26 @@ textarea.inp{resize:vertical;min-height:80px;line-height:1.5;font-size:12px}
 
   <div class="analytics-grid">
 
-    <!-- Volume par sport -->
     <div class="an-card">
       <div class="an-card-title">⏱️ Volume par sport (semaine)</div>
       <div class="sport-bars" id="anSportBars"></div>
     </div>
 
-    <!-- Ratio intensité donut -->
     <div class="an-card">
       <div class="an-card-title">🎯 Ratio d'intensité (semaine)</div>
       <div class="donut-wrap" id="anDonut"></div>
     </div>
 
-    <!-- Charge journalière -->
     <div class="an-card">
       <div class="an-card-title">📈 Charge journalière</div>
       <div class="load-chart" id="anLoadChart"></div>
     </div>
 
-    <!-- Tendance 4 semaines -->
     <div class="an-card">
       <div class="an-card-title">📉 Tendance sur 4 semaines</div>
       <div class="trend-wrap" id="anTrend"></div>
     </div>
 
-    <!-- Détail des séances -->
     <div class="an-card" style="grid-column:1/-1">
       <div class="an-card-title">📋 Détail des séances de la semaine</div>
       <div id="anKmSummary" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:1rem"></div>
@@ -330,12 +335,7 @@ textarea.inp{resize:vertical;min-height:80px;line-height:1.5;font-size:12px}
     </div>
 
   </div>
-</div><!-- /page-analytics -->
-
-</div><!-- /container -->
-
-<!-- ══ MODAL ══ -->
-<div class="modal-overlay" id="modalOverlay">
+</div></div><div class="modal-overlay" id="modalOverlay">
   <div class="modal">
     <div class="modal-hdr">
       <h3 id="modalTitle">Entraînement</h3>
@@ -377,7 +377,7 @@ textarea.inp{resize:vertical;min-height:80px;line-height:1.5;font-size:12px}
     <input type="text" class="inp" id="noteInput" placeholder="ex: 1500m, 10×400m, sortie longue…">
 
     <div class="sec-label">Détail de la séance</div>
-    <textarea class="inp" id="detailInput" placeholder="Décris ta séance en détail :&#10;- Échauffement : 15min EF&#10;- Bloc principal : 8×3min VMA récup 2min&#10;- Retour au calme : 10min&#10;- Sensations, objectifs…"></textarea>
+    <textarea class="inp" id="detailInput" placeholder="Décris ta séance en détail :&#10;- Échauffement : 15min EF&#10;- Bloc principal : 8×3min VMA récup 2min&#10;- Retour au calme : 10min&#10;- Sensations, objectives…"></textarea>
 
     <div class="modal-actions">
       <button class="btn btn-del" id="btnDelete" onclick="deleteSlot()">🗑 Supprimer</button>
@@ -387,10 +387,12 @@ textarea.inp{resize:vertical;min-height:80px;line-height:1.5;font-size:12px}
   </div>
 </div>
 
-<!-- Firebase -->
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
 <script>
+// Configuration Firebase d'origine
 firebase.initializeApp({
   apiKey:"AIzaSyAnd0mYKlps8QLgCF8PvmCDCxu9WZnKkuA",
   authDomain:"planning-tri-87f1a.firebaseapp.com",
@@ -399,8 +401,12 @@ firebase.initializeApp({
   messagingSenderId:"275413509808",
   appId:"1:275413509808:web:d66ecda34ae1801c15bd75"
 });
-const db=firebase.firestore();
 
+const db = firebase.firestore();
+const auth = firebase.auth();
+const githubProvider = new firebase.auth.GithubAuthProvider();
+
+// Configs UI
 const SPORTS={
   natation:{label:'Natation',icon:'🏊',hex:'#2196F3'},
   course:  {label:'Course',  icon:'🏃',hex:'#4CAF50'},
@@ -425,24 +431,103 @@ const MONTHS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août'
 let data={},currentView='week',currentOffset=0,currentMonthOffset=0,anOffset=0;
 let activeSlot=null,selectedSport=null,selectedZone=null;
 let currentPage='planning';
+let currentUser = null;
+let realtimeUnsubscribe = null;
 
-// ── Firebase ──────────────────────────────────────────────────────
-function setSyncStatus(s,m){document.getElementById('syncDot').className='sync-dot '+s;document.getElementById('syncLabel').textContent=m;}
-function startRealtime(){
-  db.collection('planning').onSnapshot(snap=>{
-    data={};snap.forEach(doc=>{data[doc.id]=doc.data();});
-    setSyncStatus('ok','Synchronisé ✓');renderAll();
-  },()=>setSyncStatus('error','Erreur de connexion'));
+// ── Authentification GitHub & Sync Management ────────────────────────
+function setSyncStatus(s,m){
+  document.getElementById('syncDot').className='sync-dot '+s;
+  document.getElementById('syncLabel').textContent=m;
 }
+
+// Observeur de l'état de connexion Firebase
+auth.onAuthStateChanged(user => {
+  currentUser = user;
+  const authBlock = document.getElementById('authBlock');
+  
+  if (user) {
+    // Mode connecté
+    document.getElementById('appSubtitle').textContent = "Données sécurisées sur Firebase cloud";
+    authBlock.innerHTML = `
+      <img src="${user.photoURL || 'https://via.placeholder.com/24'}" class="user-avatar" alt="Avatar">
+      <span style="font-weight:500">${user.displayName || 'Athlète'}</span>
+      <button class="btn-logout" onclick="logout()">Déconnexion</button>
+    `;
+    // Lancer la synchronisation en temps réel pour l'utilisateur spécifique
+    startRealtime(user.uid);
+  } else {
+    // Mode déconnecté
+    document.getElementById('appSubtitle').textContent = "Mode lecture seule. Connecte-toi pour synchroniser.";
+    authBlock.innerHTML = `
+      <button class="btn-github" onclick="loginWithGitHub()">
+        <svg height="16" width="16" viewBox="0 0 16 16" fill="white"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.54-.17-3.15-.77-3.15-3.41 0-.76.27-1.38.71-1.87-.07-.18-.31-.9.07-1.85 0 0 .58-.18 1.91.72A6.53 6.53 0 018 4.8c1.31.01 2.62.18 3.84.52 1.33-.91 1.91-.72 1.91-.72.39.95.14 1.67.07 1.85.44.49.71 1.11.71 1.87 0 2.65-1.61 3.24-3.16 3.41.25.22.47.65.47 1.32 0 .95-.01 1.72-.01 1.95 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+        Connexion avec GitHub
+      </button>
+    `;
+    // Arrêter l'écoute en direct si elle existe et vider les données
+    if (realtimeUnsubscribe) realtimeUnsubscribe();
+    data = {};
+    setSyncStatus('error', 'Déconnecté — En attente d\'authentification');
+    renderAll();
+  }
+});
+
+async function loginWithGitHub() {
+  setSyncStatus('loading', 'Ouverture du tunnel GitHub…');
+  try {
+    await auth.signInWithPopup(githubProvider);
+  } catch (error) {
+    console.error(error);
+    setSyncStatus('error', 'Échec d\'authentification : ' + error.message);
+  }
+}
+
+async function logout() {
+  setSyncStatus('loading', 'Déconnexion…');
+  await auth.signOut();
+}
+
+// ── Firebase Firestore liés au compte utilisateur ───────────────────
+function startRealtime(uid){
+  if(realtimeUnsubscribe) realtimeUnsubscribe(); // Clean l'ancienne écoute
+  
+  setSyncStatus('loading', 'Chargement de ton planning…');
+  // On structure la base pour séparer les plannings par UserId (sécurité)
+  realtimeUnsubscribe = db.collection('users').doc(uid).collection('planning').onSnapshot(snap=>{
+    data={};
+    snap.forEach(doc=>{data[doc.id]=doc.data();});
+    setSyncStatus('ok','Synchronisé cloud ✓');
+    renderAll();
+  },error=>{
+    console.error(error);
+    setSyncStatus('error','Erreur d\'accès aux données');
+  });
+}
+
 async function saveWeek(wk,wd){
-  setSyncStatus('loading','Sauvegarde…');
-  try{await db.collection('planning').doc(wk).set(wd);setSyncStatus('ok','Synchronisé ✓');}
-  catch(e){setSyncStatus('error','Erreur');}
+  if (!currentUser) { alert("Connecte-toi via GitHub pour enregistrer tes modifications !"); return; }
+  setSyncStatus('loading','Sauvegarde en cours…');
+  try{
+    await db.collection('users').doc(currentUser.uid).collection('planning').doc(wk).set(wd);
+    setSyncStatus('ok','Synchronisé cloud ✓');
+  }
+  catch(e){
+    setSyncStatus('error','Erreur de sauvegarde');
+  }
 }
+
 async function deleteFromWeek(wk,sk){
-  setSyncStatus('loading','Suppression…');
-  try{const u={};u[sk]=firebase.firestore.FieldValue.delete();await db.collection('planning').doc(wk).update(u);setSyncStatus('ok','Synchronisé ✓');}
-  catch(e){setSyncStatus('error','Erreur');}
+  if (!currentUser) return;
+  setSyncStatus('loading','Suppression en cours…');
+  try{
+    const updatePayload={};
+    updatePayload[sk]=firebase.firestore.FieldValue.delete();
+    await db.collection('users').doc(currentUser.uid).collection('planning').doc(wk).update(updatePayload);
+    setSyncStatus('ok','Synchronisé cloud ✓');
+  }
+  catch(e){
+    setSyncStatus('error','Erreur de suppression');
+  }
 }
 
 // ── Helpers ───────────────────────────────────────────────────────
@@ -497,6 +582,7 @@ function anNext(){anOffset++;renderAnalytics();}
 
 // ── Modal ─────────────────────────────────────────────────────────
 function openModal(d,m,off){
+  if (!currentUser) { alert("Tu dois être connecté avec GitHub pour planifier une séance."); return; }
   activeSlot={d,m,off:off!==undefined?off:currentOffset};
   selectedSport=null;selectedZone=null;
   const entry=getEntry(d,m,activeSlot.off);
@@ -520,7 +606,6 @@ function openModal(d,m,off){
 function selectSport(s){
   selectedSport=s;
   Object.keys(SPORTS).forEach(k=>{const b=document.getElementById('sbtn-'+k);if(k===s){b.style.borderColor=SPORTS[s].hex;b.style.background=SPORTS[s].hex+'22';b.style.color=SPORTS[s].hex;}else{b.style.borderColor=b.style.background=b.style.color='';}});
-  // Show km field for natation, course, velo
   const showKm=s!=='renfo';
   document.getElementById('kmRow').style.display=showKm?'block':'none';
   document.getElementById('kmLabel').style.display=showKm?'block':'none';
@@ -530,8 +615,9 @@ function selectZone(z){
   Object.keys(ZONES).forEach(k=>{const b=document.getElementById('zbtn-'+k);if(k===z){b.style.borderColor=ZONES[z].hex;b.style.background=ZONES[z].bg;b.style.color=ZONES[z].hex;}else{b.style.borderColor=b.style.background=b.style.color='';}});
 }
 function updateDur(){document.getElementById('durVal').textContent=document.getElementById('durSlider').value+' min';}
+
 async function saveSlot(){
-  if(!selectedSport)return;
+  if(!selectedSport || !currentUser)return;
   const wk=weekKey(activeSlot.off),sk=slotKey(activeSlot.d,activeSlot.m);
   if(!data[wk])data[wk]={};
   const kmRaw=parseFloat(document.getElementById('kmInput').value);
@@ -540,6 +626,7 @@ async function saveSlot(){
   await saveWeek(wk,data[wk]);
 }
 async function deleteSlot(){
+  if(!currentUser) return;
   const wk=weekKey(activeSlot.off),sk=slotKey(activeSlot.d,activeSlot.m);
   if(data[wk])delete data[wk][sk];
   closeModal();renderAll();
@@ -651,7 +738,7 @@ function renderAnalytics(){
 
   const entries=getWeekEntries(anOffset);
 
-  // ── Volume par sport ──
+  // Volume par sport
   const sportMin={natation:0,course:0,velo:0,renfo:0};
   const sportKm={natation:0,course:0,velo:0,renfo:0};
   entries.forEach(e=>{if(e.sport){sportMin[e.sport]+=(e.duration||0);sportKm[e.sport]+=e.km||0;}});
@@ -668,13 +755,13 @@ function renderAnalytics(){
       '</div>';
   }).join('');
 
-  // ── Ratio intensité donut ──
+  // Ratio intensité donut
   const zoneMin={ef:0,seuil:0,vma:0,spe:0,none:0};
   entries.forEach(e=>{if(e.zone&&ZONES[e.zone])zoneMin[e.zone]+=(e.duration||0);else zoneMin.none+=(e.duration||0);});
   const totalZone=Object.values(zoneMin).reduce((a,b)=>a+b,0)||1;
   renderDonut(zoneMin,totalZone);
 
-  // ── Charge journalière ──
+  // Charge journalière
   const dayMin=Array(7).fill(0);
   entries.forEach(e=>{dayMin[e.day]+=(e.duration||0);});
   const maxDay=Math.max(...dayMin,1);
@@ -688,7 +775,7 @@ function renderAnalytics(){
       '</div>';
   }).join('');
 
-  // ── Tendance 4 semaines ──
+  // Tendance 4 semaines
   const weekTotals=[];
   for(let w=anOffset-3;w<=anOffset;w++){
     const we=getWeekEntries(w);let wmin=0,wkm=0;
@@ -709,7 +796,7 @@ function renderAnalytics(){
       '</div>';
   }).join('');
 
-  // ── Km summary chips ──
+  // Chips km summary
   const totalKmWeek=Math.round(Object.values({natation:0,course:0,velo:0,...Object.fromEntries(Object.entries(sportKm).filter(([k])=>k!=='renfo'))}).reduce((a,b)=>a+b,0)*10)/10;
   const kmChips=Object.entries(SPORTS).filter(([k])=>k!=='renfo'&&sportKm[k]>0).map(([k,sp])=>{
     return '<div style="display:flex;align-items:center;gap:6px;background:'+sp.hex+'18;border:1px solid '+sp.hex+'44;border-radius:8px;padding:6px 12px">'+
@@ -725,7 +812,7 @@ function renderAnalytics(){
     '</div>':'';
   document.getElementById('anKmSummary').innerHTML=totalChip+kmChips;
 
-  // ── Détail des séances ──
+  // Détail séances
   if(!entries.length){
     document.getElementById('anSeancesList').innerHTML='<div style="text-align:center;padding:2rem;color:var(--muted);font-size:13px">Aucune séance planifiée cette semaine</div>';
     return;
@@ -785,8 +872,9 @@ function renderDonut(zoneMin,total){
 
 function renderHeaderStats(){
   let allS=0,allM=0,weeks=new Set();
-  Object.entries(data).forEach(([wk,wd])=>{
-    let has=false;Object.values(wd).forEach(e=>{if(e&&e.sport){allS++;allM+=(e.duration||0);has=true;}});
+  Object.entries(data).forEach(([wk,wd]) => {
+    let has=false;
+    Object.values(wd).forEach(e=>{if(e&&e.sport){allS++;allM+=(e.duration||0);has=true;}});
     if(has)weeks.add(wk);
   });
   document.getElementById('hs-sessions').textContent=allS;
@@ -794,8 +882,8 @@ function renderHeaderStats(){
   document.getElementById('hs-weeks').textContent=weeks.size;
 }
 
+// Initialisation globale au lancement
 renderAll();
-startRealtime();
 </script>
 </body>
 </html>
