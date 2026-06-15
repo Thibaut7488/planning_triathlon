@@ -18,26 +18,18 @@
 body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;min-height:100vh;overflow-x:hidden}
 body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(ellipse 60% 40% at 70% 10%,rgba(33,150,243,.06) 0%,transparent 60%),radial-gradient(ellipse 40% 50% at 10% 80%,rgba(76,175,80,.04) 0%,transparent 60%);pointer-events:none;z-index:0}
 .container{max-width:1150px;margin:0 auto;padding:2rem 1.5rem 4rem;position:relative;z-index:1}
-
-/* ── Page routing ── */
 .page{display:none}.page.active{display:block}
-
-/* ── Top nav ── */
 .topnav-container{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;}
 .topnav{display:flex;align-items:center;gap:0;background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:4px;width:fit-content}
 .tnav{padding:8px 20px;border-radius:9px;border:none;background:transparent;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;transition:all .15s;display:flex;align-items:center;gap:6px}
 .tnav.active{background:var(--accent);color:#fff}
 .tnav:hover:not(.active){background:var(--surface2);color:var(--text)}
-
-/* ── Auth Block ── */
 .auth-block{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:4px 12px;font-size:13px;min-height:41px}
 .btn-github{background:#24292e;color:#fff;border:1px solid rgba(255,255,255,0.1);padding:6px 12px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;transition:background .15s}
 .btn-github:hover{background:#2f363d}
 .btn-logout{background:transparent;color:var(--muted);border:1px solid var(--border2);padding:4px 10px;border-radius:6px;cursor:pointer;font-size:11px;transition:all .15s}
 .btn-logout:hover{background:rgba(244,67,54,0.1);color:#F44336;border-color:rgba(244,67,54,0.2)}
 .user-avatar{width:24px;height:24px;border-radius:50%;background:var(--surface2);border:1px solid var(--border2)}
-
-/* ── Header ── */
 header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);animation:fadeDown .5s ease both;flex-wrap:wrap;gap:1rem}
 .brand{display:flex;align-items:center;gap:14px}
 .brand-icon{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--swim) 0%,#1565C0 100%);display:flex;align-items:center;justify-content:center;font-size:26px}
@@ -47,26 +39,21 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .hstat{text-align:center}
 .hstat-num{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:700;color:var(--accent);line-height:1}
 .hstat-label{font-size:11px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.5px}
-
-/* ── Sync ── */
-.sync-bar{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:1rem;height:24px}
+.sync-bar{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:1rem;height:auto;min-height:24px;flex-wrap:wrap}
 .sync-dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex-shrink:0;transition:background .3s}
 .sync-dot.ok{background:#4CAF50}.sync-dot.loading{background:#FF9800;animation:pulse 1s infinite}.sync-dot.error{background:#F44336}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-
-/* ── View toggle ── */
+.sync-help{font-size:11px;color:var(--muted);width:100%;line-height:1.5;background:var(--surface);border:1px solid var(--border2);border-radius:8px;padding:8px 12px;margin-top:4px;display:none}
+.sync-help.show{display:block}
+.sync-help code{background:var(--surface2);padding:1px 5px;border-radius:4px;font-size:10px}
 .view-toggle{display:flex;gap:4px;background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:3px;margin-bottom:1.5rem;width:fit-content}
 .vtab{padding:7px 18px;border-radius:7px;border:none;background:transparent;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;transition:all .15s}
 .vtab.active{background:var(--accent);color:#fff}
-
-/* ── Legend ── */
 .legends{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:1.5rem}
 .legend-group{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .legend-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-right:4px}
 .leg{display:flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:4px 9px;font-size:12px}
 .leg-dot{width:8px;height:8px;border-radius:3px;flex-shrink:0}
-
-/* ── Nav ── */
 .nav-row{display:flex;align-items:center;gap:10px;margin-bottom:1.5rem}
 .nav-btn{width:36px;height:36px;border:1px solid var(--border2);background:var(--surface);border-radius:9px;cursor:pointer;color:var(--text);font-size:17px;display:flex;align-items:center;justify-content:center;transition:all .15s}
 .nav-btn:hover{background:var(--surface2)}
@@ -75,8 +62,6 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .nav-dates{font-size:12px;color:var(--muted);margin-top:1px}
 .nav-today{border:1px solid var(--border2);background:transparent;border-radius:8px;padding:6px 13px;color:var(--muted);font-size:12px;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif}
 .nav-today:hover{background:var(--surface2);color:var(--text)}
-
-/* ── Week grid ── */
 .week-grid{display:grid;grid-template-columns:100px repeat(7,1fr);gap:4px;margin-bottom:1.5rem}
 .day-hdr{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:7px 3px;text-align:center}
 .day-hdr.today{border-color:var(--accent);background:rgba(33,150,243,.08)}
@@ -88,6 +73,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .slot{min-height:80px;background:var(--surface);border:1px dashed var(--border2);border-radius:9px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 3px;transition:all .15s;overflow:hidden}
 .slot:hover{border-color:rgba(255,255,255,.25);background:var(--surface2);transform:translateY(-1px)}
 .slot.filled{border-style:solid;border-width:1px}
+.slot.disabled{cursor:not-allowed;opacity:.5}
 .slot .plus{font-size:16px;color:rgba(255,255,255,.15);transition:color .15s}
 .slot:hover .plus{color:rgba(255,255,255,.35)}
 .slot-icon{font-size:16px}
@@ -96,8 +82,6 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .slot-zone{font-size:8px;font-weight:600;padding:1px 5px;border-radius:3px;margin-top:1px}
 .slot-note{font-size:8px;opacity:.55;max-width:92%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slot-detail-preview{font-size:7px;opacity:.4;max-width:92%;text-align:center;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-/* ── Month grid ── */
 .month-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .month-dh{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);padding:6px 0}
 .mday{background:var(--surface);border:1px solid var(--border);border-radius:9px;min-height:90px;padding:6px;transition:border-color .15s}
@@ -108,69 +92,51 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .mday-sessions{display:flex;flex-direction:column;gap:2px}
 .msession{border-radius:4px;padding:2px 5px;font-size:9px;font-weight:600;display:flex;align-items:center;gap:3px;cursor:pointer;transition:opacity .1s}
 .msession:hover{opacity:.8}
-
-/* ── Stats bar ── */
 .stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:2rem}
 .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:13px 15px;display:flex;align-items:center;gap:11px}
 .stat-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
 .stat-num{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:700;line-height:1;color:#fff}
 .stat-label{font-size:11px;color:var(--muted);margin-top:2px}
-
-/* ── ANALYTICS PAGE ── */
 .analytics-header{margin-bottom:1.5rem}
 .analytics-header h2{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800;color:#fff;margin-bottom:4px}
 .analytics-header p{font-size:13px;color:var(--muted)}
-
 .analytics-nav{display:flex;align-items:center;gap:10px;margin-bottom:2rem}
 .an-week-label{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;color:#fff;flex:1}
 .an-week-dates{font-size:12px;color:var(--muted)}
-
 .analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:2rem}
 .an-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.25rem}
 .an-card-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:1rem;display:flex;align-items:center;gap:6px}
-
-/* Bar chart sport */
 .sport-bars{display:flex;flex-direction:column;gap:10px}
 .sbar-row{display:flex;align-items:center;gap:10px}
 .sbar-label{font-size:12px;color:var(--text);width:70px;display:flex;align-items:center;gap:5px;flex-shrink:0}
 .sbar-track{flex:1;height:10px;background:var(--surface2);border-radius:5px;overflow:hidden}
 .sbar-fill{height:100%;border-radius:5px;transition:width .6s ease}
 .sbar-val{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;color:var(--text);min-width:52px;text-align:right}
-
-/* Donut ratio */
 .donut-wrap{display:flex;align-items:center;gap:20px}
 .donut-svg{flex-shrink:0}
 .donut-legend{display:flex;flex-direction:column;gap:8px;flex:1}
 .dl-item{display:flex;align-items:center;gap:8px;font-size:12px}
 .dl-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
 .dl-pct{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;margin-left:auto}
-
-/* Weekly load chart */
 .load-chart{display:flex;align-items:flex-end;gap:6px;height:100px;padding-top:8px}
 .load-day{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
 .load-bar-wrap{flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-end}
 .load-bar{width:100%;border-radius:4px 4px 0 0;transition:height .5s ease;min-height:2px}
 .load-day-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
 .load-day-val{font-size:9px;color:var(--muted)}
-
-/* Seances list */
 .seances-list{display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto}
 .seance-item{background:var(--surface2);border-radius:10px;padding:10px 12px;border-left:3px solid transparent}
-.seance-item-header{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.seance-item-header{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
 .seance-badge{font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px}
 .seance-when{font-size:11px;color:var(--muted);margin-left:auto}
 .seance-note{font-size:12px;color:var(--text);margin-bottom:3px}
 .seance-detail{font-size:11px;color:var(--muted);font-style:italic;line-height:1.5;white-space:pre-wrap}
-
-/* Volume trend (4 weeks) */
 .trend-wrap{display:flex;flex-direction:column;gap:6px}
 .trend-row{display:flex;align-items:center;gap:8px}
 .trend-wlabel{font-size:11px;color:var(--muted);width:80px;flex-shrink:0}
 .trend-track{flex:1;height:8px;background:var(--surface2);border-radius:4px;overflow:hidden}
 .trend-fill{height:100%;border-radius:4px;background:var(--accent);transition:width .5s ease}
 .trend-val{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--text);min-width:52px;text-align:right}
-
-/* ── Modal ── */
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);z-index:1000;align-items:center;justify-content:center}
 .modal-overlay.open{display:flex}
 .modal{background:var(--surface);border:1px solid var(--border2);border-radius:18px;padding:1.5rem;width:360px;max-width:92vw;animation:popIn .2s ease both;max-height:92vh;overflow-y:auto}
@@ -201,11 +167,9 @@ textarea.inp{resize:vertical;min-height:80px;line-height:1.5;font-size:12px}
 .btn-cancel{background:transparent;color:var(--muted)}.btn-cancel:hover{background:var(--surface2);color:var(--text)}
 .btn-del{background:rgba(244,67,54,.1);color:#F44336;border-color:rgba(244,67,54,.3);display:none}.btn-del:hover{background:rgba(244,67,54,.2)}
 .btn-save{background:var(--accent);color:#fff;border-color:var(--accent)}.btn-save:hover{background:#1976D2}
-
 @keyframes fadeDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes popIn{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:scale(1)}}
 ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
-
 @media(max-width:900px){.analytics-grid{grid-template-columns:1fr}}
 @media(max-width:850px){
   .week-grid{grid-template-columns:60px repeat(7,1fr);gap:3px}
@@ -238,6 +202,7 @@ textarea.inp{resize:vertical;min-height:80px;line-height:1.5;font-size:12px}
 <div class="sync-bar">
   <div class="sync-dot loading" id="syncDot"></div>
   <span id="syncLabel">Initialisation…</span>
+  <div class="sync-help" id="syncHelp"></div>
 </div>
 
 <div class="topnav-container">
@@ -245,7 +210,6 @@ textarea.inp{resize:vertical;min-height:80px;line-height:1.5;font-size:12px}
     <button class="tnav active" onclick="showPage('planning')" id="pnav-planning">📅 Planning</button>
     <button class="tnav" onclick="showPage('analytics')" id="pnav-analytics">📊 Analyses</button>
   </div>
-  
   <div class="auth-block" id="authBlock">
     <span>Vérification du compte…</span>
   </div>
@@ -377,7 +341,7 @@ textarea.inp{resize:vertical;min-height:80px;line-height:1.5;font-size:12px}
     <input type="text" class="inp" id="noteInput" placeholder="ex: 1500m, 10×400m, sortie longue…">
 
     <div class="sec-label">Détail de la séance</div>
-    <textarea class="inp" id="detailInput" placeholder="Décris ta séance en détail :&#10;- Échauffement : 15min EF&#10;- Bloc principal : 8×3min VMA récup 2min&#10;- Retour au calme : 10min&#10;- Sensations, objectives…"></textarea>
+    <textarea class="inp" id="detailInput" placeholder="Décris ta séance en détail :&#10;- Échauffement : 15min EF&#10;- Bloc principal : 8×3min VMA récup 2min&#10;- Retour au calme : 10min&#10;- Sensations, objectifs…"></textarea>
 
     <div class="modal-actions">
       <button class="btn btn-del" id="btnDelete" onclick="deleteSlot()">🗑 Supprimer</button>
@@ -392,7 +356,6 @@ textarea.inp{resize:vertical;min-height:80px;line-height:1.5;font-size:12px}
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 
 <script>
-// Configuration Firebase d'origine
 firebase.initializeApp({
   apiKey:"AIzaSyAnd0mYKlps8QLgCF8PvmCDCxu9WZnKkuA",
   authDomain:"planning-tri-87f1a.firebaseapp.com",
@@ -406,7 +369,6 @@ const db = firebase.firestore();
 const auth = firebase.auth();
 const githubProvider = new firebase.auth.GithubAuthProvider();
 
-// Configs UI
 const SPORTS={
   natation:{label:'Natation',icon:'🏊',hex:'#2196F3'},
   course:  {label:'Course',  icon:'🏃',hex:'#4CAF50'},
@@ -434,29 +396,48 @@ let currentPage='planning';
 let currentUser = null;
 let realtimeUnsubscribe = null;
 
-// ── Authentification GitHub & Sync Management ────────────────────────
-function setSyncStatus(s,m){
+// ── Sync UI ──────────────────────────────────────────────────────
+function setSyncStatus(s,m,helpHtml){
   document.getElementById('syncDot').className='sync-dot '+s;
   document.getElementById('syncLabel').textContent=m;
+  const helpEl = document.getElementById('syncHelp');
+  if (helpHtml) { helpEl.innerHTML = helpHtml; helpEl.classList.add('show'); }
+  else { helpEl.classList.remove('show'); helpEl.innerHTML=''; }
 }
 
-// Observeur de l'état de connexion Firebase
+// Messages d'aide selon le code d'erreur Firebase Auth
+function authErrorHelp(error) {
+  const code = error && error.code ? error.code : '';
+  switch (code) {
+    case 'auth/configuration-not-found':
+      return "Le fournisseur <b>GitHub</b> n'est pas activé dans Firebase. Va dans la console Firebase → <b>Authentication</b> → <b>Sign-in method</b> → ajoute le fournisseur <b>GitHub</b> avec ton <code>Client ID</code> et <code>Client Secret</code> (créés sur GitHub → Settings → Developer settings → OAuth Apps).";
+    case 'auth/popup-blocked':
+      return "Le navigateur a bloqué la fenêtre de connexion. Autorise les popups pour ce site puis réessaie.";
+    case 'auth/popup-closed-by-user':
+      return "La fenêtre de connexion a été fermée avant la fin. Réessaie et laisse la fenêtre se charger complètement.";
+    case 'auth/unauthorized-domain':
+      return "Ce domaine n'est pas autorisé. Dans Firebase → Authentication → Settings → Authorized domains, ajoute le domaine de ton site (ex: <code>tonpseudo.github.io</code>).";
+    case 'auth/account-exists-with-different-credential':
+      return "Un compte existe déjà avec cet e-mail via un autre fournisseur. Connecte-toi avec le fournisseur d'origine.";
+    default:
+      return "Erreur : <code>" + (code || 'inconnue') + "</code>. Vérifie la configuration GitHub dans la console Firebase (Authentication → Sign-in method).";
+  }
+}
+
+// ── Authentification GitHub ───────────────────────────────────────
 auth.onAuthStateChanged(user => {
   currentUser = user;
   const authBlock = document.getElementById('authBlock');
-  
+
   if (user) {
-    // Mode connecté
     document.getElementById('appSubtitle').textContent = "Données sécurisées sur Firebase cloud";
     authBlock.innerHTML = `
       <img src="${user.photoURL || 'https://via.placeholder.com/24'}" class="user-avatar" alt="Avatar">
       <span style="font-weight:500">${user.displayName || 'Athlète'}</span>
       <button class="btn-logout" onclick="logout()">Déconnexion</button>
     `;
-    // Lancer la synchronisation en temps réel pour l'utilisateur spécifique
     startRealtime(user.uid);
   } else {
-    // Mode déconnecté
     document.getElementById('appSubtitle').textContent = "Mode lecture seule. Connecte-toi pour synchroniser.";
     authBlock.innerHTML = `
       <button class="btn-github" onclick="loginWithGitHub()">
@@ -464,21 +445,20 @@ auth.onAuthStateChanged(user => {
         Connexion avec GitHub
       </button>
     `;
-    // Arrêter l'écoute en direct si elle existe et vider les données
     if (realtimeUnsubscribe) realtimeUnsubscribe();
     data = {};
-    setSyncStatus('error', 'Déconnecté — En attente d\'authentification');
+    setSyncStatus('error', "Déconnecté — connecte-toi pour charger ton planning");
     renderAll();
   }
 });
 
 async function loginWithGitHub() {
-  setSyncStatus('loading', 'Ouverture du tunnel GitHub…');
+  setSyncStatus('loading', 'Ouverture de la fenêtre GitHub…');
   try {
     await auth.signInWithPopup(githubProvider);
   } catch (error) {
     console.error(error);
-    setSyncStatus('error', 'Échec d\'authentification : ' + error.message);
+    setSyncStatus('error', "Échec d'authentification : " + (error.code || error.message), authErrorHelp(error));
   }
 }
 
@@ -487,12 +467,10 @@ async function logout() {
   await auth.signOut();
 }
 
-// ── Firebase Firestore liés au compte utilisateur ───────────────────
+// ── Firestore (par utilisateur) ───────────────────────────────────
 function startRealtime(uid){
-  if(realtimeUnsubscribe) realtimeUnsubscribe(); // Clean l'ancienne écoute
-  
+  if(realtimeUnsubscribe) realtimeUnsubscribe();
   setSyncStatus('loading', 'Chargement de ton planning…');
-  // On structure la base pour séparer les plannings par UserId (sécurité)
   realtimeUnsubscribe = db.collection('users').doc(uid).collection('planning').onSnapshot(snap=>{
     data={};
     snap.forEach(doc=>{data[doc.id]=doc.data();});
@@ -500,7 +478,8 @@ function startRealtime(uid){
     renderAll();
   },error=>{
     console.error(error);
-    setSyncStatus('error','Erreur d\'accès aux données');
+    setSyncStatus('error', "Erreur d'accès aux données : " + (error.code || error.message),
+      "Vérifie que <b>Firestore Database</b> est activé et que les règles de sécurité autorisent la lecture/écriture pour les utilisateurs authentifiés (collection <code>users/{uid}/planning</code>).");
   });
 }
 
@@ -512,7 +491,8 @@ async function saveWeek(wk,wd){
     setSyncStatus('ok','Synchronisé cloud ✓');
   }
   catch(e){
-    setSyncStatus('error','Erreur de sauvegarde');
+    console.error(e);
+    setSyncStatus('error','Erreur de sauvegarde : '+(e.code||e.message));
   }
 }
 
@@ -526,7 +506,8 @@ async function deleteFromWeek(wk,sk){
     setSyncStatus('ok','Synchronisé cloud ✓');
   }
   catch(e){
-    setSyncStatus('error','Erreur de suppression');
+    console.error(e);
+    setSyncStatus('error','Erreur de suppression : '+(e.code||e.message));
   }
 }
 
@@ -590,7 +571,6 @@ function openModal(d,m,off){
   document.getElementById('modalSub').textContent=MOMENTS[m].icon+'  '+DF[d]+' — '+MOMENTS[m].label;
   document.getElementById('noteInput').value=entry&&entry.note?entry.note:'';
   document.getElementById('detailInput').value=entry&&entry.detail?entry.detail:'';
-  document.getElementById('kmInput').value=entry&&entry.km?entry.km:'';
   const dur=entry&&entry.duration?entry.duration:60;
   document.getElementById('durSlider').value=dur;
   document.getElementById('durVal').textContent=dur+' min';
@@ -599,8 +579,11 @@ function openModal(d,m,off){
   Object.keys(ZONES).forEach(z=>{const b=document.getElementById('zbtn-'+z);b.style.borderColor=b.style.background=b.style.color='';});
   document.getElementById('kmRow').style.display='none';
   document.getElementById('kmLabel').style.display='none';
+  document.getElementById('kmInput').value='';
   if(entry&&entry.sport)selectSport(entry.sport);
   if(entry&&entry.zone)selectZone(entry.zone);
+  // km après selectSport pour que kmRow soit visible
+  document.getElementById('kmInput').value=entry&&entry.km?entry.km:'';
   document.getElementById('modalOverlay').classList.add('open');
 }
 function selectSport(s){
@@ -665,7 +648,7 @@ function renderWeek(){
     lbl.innerHTML='<span class="mom-icon">'+mom.icon+'</span><span class="mom-name">'+mom.label+'</span>';
     grid.appendChild(lbl);
     for(let d=0;d<7;d++){
-      const slot=document.createElement('div');slot.className='slot';
+      const slot=document.createElement('div');slot.className='slot'+(!currentUser?' disabled':'');
       const entry=getEntry(d,mi);
       if(entry){
         const sp=SPORTS[entry.sport],zn=entry.zone&&ZONES[entry.zone]?ZONES[entry.zone]:null;
@@ -738,7 +721,6 @@ function renderAnalytics(){
 
   const entries=getWeekEntries(anOffset);
 
-  // Volume par sport
   const sportMin={natation:0,course:0,velo:0,renfo:0};
   const sportKm={natation:0,course:0,velo:0,renfo:0};
   entries.forEach(e=>{if(e.sport){sportMin[e.sport]+=(e.duration||0);sportKm[e.sport]+=e.km||0;}});
@@ -755,13 +737,11 @@ function renderAnalytics(){
       '</div>';
   }).join('');
 
-  // Ratio intensité donut
   const zoneMin={ef:0,seuil:0,vma:0,spe:0,none:0};
   entries.forEach(e=>{if(e.zone&&ZONES[e.zone])zoneMin[e.zone]+=(e.duration||0);else zoneMin.none+=(e.duration||0);});
   const totalZone=Object.values(zoneMin).reduce((a,b)=>a+b,0)||1;
   renderDonut(zoneMin,totalZone);
 
-  // Charge journalière
   const dayMin=Array(7).fill(0);
   entries.forEach(e=>{dayMin[e.day]+=(e.duration||0);});
   const maxDay=Math.max(...dayMin,1);
@@ -775,7 +755,6 @@ function renderAnalytics(){
       '</div>';
   }).join('');
 
-  // Tendance 4 semaines
   const weekTotals=[];
   for(let w=anOffset-3;w<=anOffset;w++){
     const we=getWeekEntries(w);let wmin=0,wkm=0;
@@ -796,7 +775,6 @@ function renderAnalytics(){
       '</div>';
   }).join('');
 
-  // Chips km summary
   const totalKmWeek=Math.round(Object.values({natation:0,course:0,velo:0,...Object.fromEntries(Object.entries(sportKm).filter(([k])=>k!=='renfo'))}).reduce((a,b)=>a+b,0)*10)/10;
   const kmChips=Object.entries(SPORTS).filter(([k])=>k!=='renfo'&&sportKm[k]>0).map(([k,sp])=>{
     return '<div style="display:flex;align-items:center;gap:6px;background:'+sp.hex+'18;border:1px solid '+sp.hex+'44;border-radius:8px;padding:6px 12px">'+
@@ -812,7 +790,6 @@ function renderAnalytics(){
     '</div>':'';
   document.getElementById('anKmSummary').innerHTML=totalChip+kmChips;
 
-  // Détail séances
   if(!entries.length){
     document.getElementById('anSeancesList').innerHTML='<div style="text-align:center;padding:2rem;color:var(--muted);font-size:13px">Aucune séance planifiée cette semaine</div>';
     return;
@@ -882,7 +859,6 @@ function renderHeaderStats(){
   document.getElementById('hs-weeks').textContent=weeks.size;
 }
 
-// Initialisation globale au lancement
 renderAll();
 </script>
 </body>
